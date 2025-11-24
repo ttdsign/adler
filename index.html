@@ -1,0 +1,85 @@
+<!--
+  Datei: index.html
+  Beschreibung: Minimalistische HTTPS-kompatible Seite mit zwei Wörtern,
+  animierten ominösen Zeichen und einem stilisierten Adler aus Sonderzeichen.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Finde heraus</title>
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --fg:#e9e6e1;
+      --accent:#b98f6b;
+    }
+    html,body{height:100%;margin:0;font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      background: radial-gradient(circle at 30% 20%, #111 0%, var(--bg) 40%);
+      color:var(--fg);
+      display:flex;align-items:center;justify-content:center;overflow:hidden;
+    }
+    .stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:3rem;box-sizing:border-box}
+
+    h1{
+      margin:0;padding:0;font-size:5vmin;letter-spacing:0.12em;text-transform:none;
+      z-index:5;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.7));
+    }
+    p.note{margin:.5rem 0 2rem 0;font-size:1.4vmin;opacity:.7}
+
+    pre#adler{
+      margin:0;font-family:monospace;line-height:0.85;font-size:1vmin;white-space:pre;z-index:4;opacity:.95;
+      transform-origin:center center;mix-blend-mode:screen;pointer-events:none;
+    }
+
+    .particles{position:absolute;inset:0;pointer-events:none;z-index:3}
+    .particle{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      font-size:1.6vmin;will-change:transform,opacity,filter;
+      user-select:none;mix-blend-mode:screen;opacity:0.9
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <h1 id="title">Substitution - Code:</h1>
+    <p class="note">Adler</p>
+
+    <!-- Dein Adler aus Sonderzeichen -->
+    <pre id="adler">
+  ▓▓▓▓▓▓  ▓▓▓▓                                                  ▓▓      ▓▓
+    ▓▓▓▓▓▓  ▓▓▓▓  ▓▓                                          ▓▓▓▓    ▓▓▓▓
+▓▓▓▓    ▓▓▓▓  ▓▓▓▓▓▓                                        ▓▓▓▓  ▓▓▓▓▓▓  
+  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓    ▓▓                                ▓▓▓▓  ▓▓▓▓▓▓  ▓▓
+    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                              ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  
+    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  ▓▓                        ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  
+        ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓      
+          ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  
+          ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓    
+            ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓        
+              ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓            ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓          
+                ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓            ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓        
+                  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓          ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓            
+                            ▓▓▓▓▓▓▓▓      ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓              
+                                ▓▓▓▓    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                
+                    ░░░░          ▓▓  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                    
+                  ██░░░░        ▓▓▓▓░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓                      
+              ░░░░                ▓▓▓▓▓▓▓▓▓▓▓▓                            
+              ░░░░░░            ▓▓▓▓▓▓▓▓▓▓▓▓▓▓██                          
+              ░░░░░░        ▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                        
+              ░░░░          ▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒                      
+                              ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                    
+                                ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                  
+                                  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                
+                            ░░░░▓▓▓▓▓▓    ▓▓▓▓    ▓▓▓▓▓▓                  
+                          ░░░░░░░░▓▓    ▓▓▓▓▓▓                            
+                          ░░  ░░░░░░░░░░▓▓▓▓░░                            
+                          ░░  ░░    ░░░░▓▓▓▓                              
+                                  ░░░░░░░░                                
+                                  ░░  ░░                                  
+    </pre>
+  </div>
+</body>
+</html>
